@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Voiceover Shaman | Remington Crawford</title>
+    <meta name="description" content="I don't perform characters. I become them. Professional voice actor specializing in character work, animation, and narrative.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Particle canvas for subtle fire/smoke effect -->
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-brand">
+            <span class="wolf-sigil">🐺</span>
+            <span class="nav-title">The Voiceover Shaman</span>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-sigil">
+                <div class="wolf-circle">
+                    <span class="wolf-icon">🐺</span>
+                </div>
+            </div>
+            <h1 class="hero-title">The Voiceover<br><span class="accent">Shaman</span></h1>
+            <p class="hero-tagline">I don't perform characters. I become them.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-fade"></div>
+    </section>
+
+    <!-- Reel Section (hidden until content ready) -->
+    <section class="section" id="reel" style="display:none;">
+        <h2 class="section-title">The Reel</h2>
+        <p class="section-subtitle">Fifteen seconds is all it takes. Press play.</p>
+
+        <div class="reel-player">
+            <div class="reel-card">
+                <div class="reel-visual">
+                    <div class="reel-waveform"></div>
+                </div>
+                <div class="reel-controls">
+                    <button class="play-btn" id="mainPlayBtn" onclick="toggleMainReel()">
+                        <span class="play-icon">▶</span>
+                    </button>
+                    <div class="reel-info">
+                        <span class="reel-title">Character Demo Reel</span>
+                        <span class="reel-duration">0:00 / --:--</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="mainProgress"></div>
+                    </div>
+                </div>
+                <!-- Replace src with your actual reel file -->
+                <audio id="mainReel" preload="metadata">
+                    <source src="audio/demo-reel.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section (hidden until content ready) -->
+    <section class="section section-dark" id="characters" style="display:none;">
+        <h2 class="section-title">The Characters</h2>
+        <p class="section-subtitle">Every voice is a person. Here are some of the people who live in me.</p>
+
+        <div class="character-grid">
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">🐉</div>
+                <h3 class="character-name">The Warlord</h3>
+                <p class="character-desc">Deep, commanding, ancient. The voice that makes armies kneel and mountains listen.</p>
+                <div class="character-tags">
+                    <span class="tag">Animation</span>
+                    <span class="tag">Video Games</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-warlord.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">🎭</div>
+                <h3 class="character-name">The Trickster</h3>
+                <p class="character-desc">Quick, sharp, always grinning. You can hear the mischief before you understand the words.</p>
+                <div class="character-tags">
+                    <span class="tag">Animation</span>
+                    <span class="tag">Comedy</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-trickster.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">📖</div>
+                <h3 class="character-name">The Narrator</h3>
+                <p class="character-desc">Warm, steady, the voice you trust to carry you through a story. The fireside storyteller.</p>
+                <div class="character-tags">
+                    <span class="tag">Audiobook</span>
+                    <span class="tag">Documentary</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-narrator.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">👴</div>
+                <h3 class="character-name">The Elder</h3>
+                <p class="character-desc">Gravelly, wise, unhurried. He's seen everything and forgiven most of it.</p>
+                <div class="character-tags">
+                    <span class="tag">Animation</span>
+                    <span class="tag">Video Games</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-elder.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">🤖</div>
+                <h3 class="character-name">The Machine</h3>
+                <p class="character-desc">Cold precision with something warm underneath. The AI that might be more than it was programmed to be.</p>
+                <div class="character-tags">
+                    <span class="tag">Sci-Fi</span>
+                    <span class="tag">Video Games</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-machine.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="character-card" onclick="playCharacter(this)">
+                <div class="character-icon">🐺</div>
+                <h3 class="character-name">The Wolf</h3>
+                <p class="character-desc">Low, dangerous, loyal. The growl that protects. The howl that calls the pack home.</p>
+                <div class="character-tags">
+                    <span class="tag">Animation</span>
+                    <span class="tag">Promo</span>
+                </div>
+                <div class="character-play">
+                    <span class="play-small">▶</span>
+                    <span class="play-label">Listen</span>
+                </div>
+                <audio preload="none">
+                    <source src="audio/character-wolf.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+        </div>
+
+        <p class="character-note">This catalogue grows as the shaman discovers new voices. Check back often.</p>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">The Shaman</h2>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p class="about-lead">I've been becoming other people my whole life. The voiceover is just the first time I got paid for it.</p>
+
+                <p>Army brat. Fort Knox, Germany, Illinois, Kentucky. Every new post was a new identity — learn the accent, read the room, become whoever that place needed you to be. By the time I was six, I had a catalogue of characters I didn't know was a catalogue.</p>
+
+                <p>Now I train with <strong>Elley-Ray Hennessy</strong> — the Queen of Voice — and her philosophy matches what I've always felt: you don't <em>perform</em> a character. You <em>live</em> them. The voice follows the truth. Find who the character IS, and the voice arrives on its own.</p>
+
+                <p>I bring range, instinct, and the kind of emotional depth that comes from a life lived at full volume. Dark humor, genuine warmth, and the ability to shift between them in a breath. The Warlord and the Trickster live in the same throat.</p>
+
+                <p>The wolf is my sigil. The shaman is my practice. The voice is my gift.</p>
+
+                <p class="about-cta">I'm currently accepting auditions for <strong>animation</strong>, <strong>video games</strong>, <strong>audiobooks</strong>, and <strong>character-driven narrative</strong>.</p>
+            </div>
+            <div class="about-image">
+                <!-- Replace with your actual headshot -->
+                <div class="about-photo-placeholder">
+                    <span class="wolf-sigil-large">🐺</span>
+                    <p class="photo-note">Photo coming soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-dark" id="contact">
+        <h2 class="section-title">Summon the Shaman</h2>
+        <p class="section-subtitle">For bookings, auditions, or just to talk about characters over coffee.</p>
+
+        <div class="contact-content">
+            <div class="contact-methods">
+                <a href="mailto:remington@voiceovershaman.org" class="contact-card">
+                    <span class="contact-icon">✉</span>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">remington@voiceovershaman.org</span>
+                </a>
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">🎬</span>
+                    <span class="contact-label">YouTube</span>
+                    <span class="contact-value">Coming Soon</span>
+                </a>
+                <a href="#" class="contact-card">
+                    <span class="contact-icon">📱</span>
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-value">@voiceovershaman</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="wolf-sigil">🐺</span>
+            <p>&copy; 2026 The Voiceover Shaman. All rights reserved.</p>
+            <p class="footer-quote">"Every character has a voice. The shaman finds it."</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
